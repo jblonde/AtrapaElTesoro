@@ -10,6 +10,9 @@ ALTO = 600
 pantalla = pygame.display.set_mode((ANCHO, ALTO))
 pygame.display.set_caption("Atrapa el Tesoro")
 
+player_img = pygame.image.load("assets/player.png")
+player_img = pygame.transform.scale(player_img, (114, 184))
+
 # Fuentes
 fuente = pygame.font.SysFont(None, 40)
 
@@ -77,7 +80,7 @@ while ejecutando:
     pantalla.fill((30, 30, 30))
 
     # Jugador
-    pygame.draw.rect(pantalla, (0, 150, 255), jugador)
+    pantalla.blit(player_img, jugador)
 
     # Tesoro
     pygame.draw.circle(
