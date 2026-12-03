@@ -13,6 +13,9 @@ pygame.display.set_caption("Atrapa el Tesoro")
 player_img = pygame.image.load("assets/player.png")
 player_img = pygame.transform.scale(player_img, (114, 184))
 
+coin_img = pygame.image.load("assets/coin.png")
+coin_img = pygame.transform.scale(coin_img, (50, 50))
+
 # Fuentes
 fuente = pygame.font.SysFont(None, 40)
 
@@ -83,12 +86,7 @@ while ejecutando:
     pantalla.blit(player_img, jugador)
 
     # Tesoro
-    pygame.draw.circle(
-        pantalla,
-        (255, 215, 0),
-        tesoro.center,
-        15
-    )
+    pantalla.blit(coin_img, tesoro)
 
     texto_puntos = fuente.render(
         f"Puntos: {puntos}",
