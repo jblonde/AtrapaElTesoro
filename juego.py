@@ -16,6 +16,9 @@ player_img = pygame.transform.scale(player_img, (114, 184))
 coin_img = pygame.image.load("assets/coin.png")
 coin_img = pygame.transform.scale(coin_img, (50, 50))
 
+background = pygame.image.load("assets/background.png")
+background = pygame.transform.scale(background, (800, 600))
+
 # Fuentes
 fuente = pygame.font.SysFont(None, 40)
 
@@ -80,7 +83,7 @@ while ejecutando:
         if restante <= 0:
             fin_juego = True
 
-    pantalla.fill((30, 30, 30))
+    pantalla.blit(background, (0, 0))
 
     # Jugador
     pantalla.blit(player_img, jugador)
